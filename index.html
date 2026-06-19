@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>
+Mortgage Calculator Pro - Calculate Monthly Mortgage Payments
+</title>
+
+<meta name="description"
+content="Free Mortgage Calculator Pro. Calculate monthly mortgage payments, property taxes, PMI, insurance, HOA fees, and total loan cost.">
+
+<meta name="keywords"
+content="mortgage calculator, mortgage payment calculator, home loan calculator, monthly mortgage calculator, refinance calculator">
+
+<meta name="robots"
+content="index,follow">
+
+<meta name="theme-color"
+content="#2563eb">
+
+<link rel="canonical"
+href="https://yourdomain.com/">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f1f5f9;
+color:#1e293b;
+line-height:1.6;
+}
+
+/* HEADER */
+
+header{
+background:#2563eb;
+color:white;
+text-align:center;
+padding:50px 20px;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+header h1{
+font-size:2.5rem;
+margin-bottom:10px;
+}
+
+header p{
+font-size:1.1rem;
+opacity:.9;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:flex;
+justify-content:center;
+gap:20px;
+padding:25px;
+flex-wrap:wrap;
+}
+
+.stat-box{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+text-align:center;
+min-width:220px;
+}
+
+.stat-box h2{
+margin-top:10px;
+color:#2563eb;
+font-size:1.8rem;
+}
+
+/* MAIN */
+
+main{
+max-width:1200px;
+margin:30px auto;
+padding:0 20px;
+}
+
+/* CARDS */
+
+.calculator-card,
+.results-card,
+.chart-card,
+.amortization-card,
+.seo-card{
+background:white;
+padding:25px;
+border-radius:16px;
+margin-bottom:25px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.calculator-card h2,
+.results-card h2,
+.chart-card h2,
+.amortization-card h2,
+.seo-card h2{
+margin-bottom:20px;
+color:#0f172a;
+}
+
+/* INPUTS */
+
+label{
+display:block;
+margin-top:12px;
+margin-bottom:6px;
+font-weight:600;
+}
+
+input,
+select{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:15px;
+}
+
+input:focus,
+select:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+/* BUTTON */
+
+#calculateBtn{
+margin-top:20px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:#2563eb;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+}
+
+#calculateBtn:hover{
+background:#1d4ed8;
+}
+
+/* RESULTS */
+
+.result-row{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #e2e8f0;
+}
+
+.result-row.total{
+font-size:1.15rem;
+font-weight:bold;
+color:#2563eb;
+}
+
+/* CHART */
+
+.chart-card canvas{
+max-width:100%;
+margin-top:20px;
+}
+
+/* AMORTIZATION */
+
+#amortizationTable{
+overflow-x:auto;
+font-size:14px;
+}
+
+#amortizationTable table{
+width:100%;
+border-collapse:collapse;
+}
+
+#amortizationTable th,
+#amortizationTable td{
+padding:10px;
+border:1px solid #e2e8f0;
+text-align:center;
+}
+
+#amortizationTable th{
+background:#2563eb;
+color:white;
+}
+
+/* SEO */
+
+.seo-card p{
+margin-bottom:20px;
+color:#475569;
+}
+
+/* DESKTOP LAYOUT */
+
+@media(min-width:900px){
+
+main{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.chart-card,
+.amortization-card,
+.seo-card{
+grid-column:1 / -1;
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+header h1{
+font-size:2rem;
+}
+
+.dashboard{
+flex-direction:column;
+align-items:center;
+}
+
+.stat-box{
+width:100%;
+max-width:350px;
+}
+
+main{
+padding:0 10px;
+}
+
+.calculator-card,
+.results-card,
+.chart-card,
+.amortization-card,
+.seo-card{
+padding:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Mortgage Calculator Pro</h1>
+
+<p>Calculate Your Monthly Mortgage Payment</p>
+
+</header>
+
+<div class="dashboard">
+
+<div class="stat-box">
+Monthly Payment
+<h2 id="monthlyPayment">$0</h2>
+</div>
+
+<div class="stat-box">
+Total Interest
+<h2 id="totalInterest">$0</h2>
+</div>
+
+<div class="stat-box">
+Total Cost
+<h2 id="totalCost">$0</h2>
+</div>
+  
+<div class="stat-box">
+Interest Saved
+<h2 id="interestSaved">$0</h2>
+</div>
+
+<div class="stat-box">
+Years Saved
+<h2 id="yearsSaved">0</h2>
+</div>
+</div>
+
+<main>
+
+<section class="calculator-card">
+
+<h2>Mortgage Inputs</h2>
+
+<label>Home Price ($)</label>
+<input type="number" id="homePrice" placeholder="400000">
+
+<label>Down Payment ($)</label>
+<input type="number" id="downPayment" placeholder="80000">
+
+<label>Interest Rate (%)</label>
+<input type="number" id="interestRate" step="0.01" placeholder="6.50">
+
+<label>Loan Term</label>
+<select id="loanTerm">
+
+<option value="15">15 Years</option>
+<option value="20">20 Years</option>
+<option value="30" selected>30 Years</option>
+
+</select>
+
+<label>Property Tax (Annual $)</label>
+<input type="number" id="propertyTax" placeholder="5000">
+
+<label>Home Insurance (Annual $)</label>
+<input type="number" id="insurance" placeholder="1500">
+
+<label>PMI (Annual %)</label>
+<input type="number" id="pmi" step="0.01" placeholder="0.5">
+
+<label>HOA Fees (Monthly $)</label>
+<input type="number" id="hoa" placeholder="100">
+
+<label>Extra Monthly Payment ($)</label>
+<input type="number" id="extraPayment" placeholder="0">
+
+<button id="calculateBtn">
+Calculate Mortgage
+</button>
+
+</section>
+
+<section class="results-card">
+
+<h2>Mortgage Results</h2>
+
+<div class="result-row">
+<span>Principal & Interest</span>
+<strong id="principalInterest">$0</strong>
+</div>
+
+<div class="result-row">
+<span>Property Tax</span>
+<strong id="taxResult">$0</strong>
+</div>
+
+<div class="result-row">
+<span>Insurance</span>
+<strong id="insuranceResult">$0</strong>
+</div>
+
+<div class="result-row">
+<span>PMI</span>
+<strong id="pmiResult">$0</strong>
+</div>
+
+<div class="result-row">
+<span>HOA</span>
+<strong id="hoaResult">$0</strong>
+</div>
+
+<div class="result-row total">
+<span>Total Monthly Payment</span>
+<strong id="finalMonthly">$0</strong>
+</div>
+<div class="result-row total">
+<span>Payoff Date</span>
+<strong id="payoffDate">-</strong>
+</div>
+
+<div class="result-row total">
+<span>Interest Saved</span>
+<strong id="interestSavedResult">$0</strong>
+</div>
+</section>
+
+<section class="chart-card">
+
+<h2>Mortgage Breakdown</h2>
+
+<canvas id="mortgageChart"></canvas>
+
+</section>
+
+<section class="amortization-card">
+
+<h2>Amortization Schedule</h2>
+
+<div id="amortizationTable">
+
+Schedule will appear here
+
+</div>
+
+</section>
+
+<section class="seo-card">
+
+<h2>What Is A Mortgage?</h2>
+
+<p>
+A mortgage is a loan used to purchase a home. Mortgage payments typically include principal, interest, property taxes, homeowners insurance, and sometimes PMI and HOA fees.
+</p>
+
+<h2>15-Year vs 30-Year Mortgage</h2>
+
+<p>
+A 15-year mortgage usually has higher monthly payments but lower total interest. A 30-year mortgage offers lower monthly payments but higher lifetime interest costs.
+</p>
+
+<h2>How Much House Can You Afford?</h2>
+
+<p>
+Financial experts often recommend spending no more than 28% of your gross monthly income on housing costs.
+</p>
+
+</section>
+
+</main>
+
+<script>
+
+/* =========================
+   CALCULATE MORTGAGE
+========================= */
+
+let mortgageChart = null;
+
+document
+.getElementById("calculateBtn")
+.addEventListener("click",calculateMortgage);
+
+function calculateMortgage(){
+
+const homePrice =
+parseFloat(
+document.getElementById("homePrice").value
+) || 0;
+
+const downPayment =
+parseFloat(
+document.getElementById("downPayment").value
+) || 0;
+
+const interestRate =
+parseFloat(
+document.getElementById("interestRate").value
+) || 0;
+
+const loanTerm =
+parseInt(
+document.getElementById("loanTerm").value
+);
+
+const propertyTax =
+parseFloat(
+document.getElementById("propertyTax").value
+) || 0;
+
+const insurance =
+parseFloat(
+document.getElementById("insurance").value
+) || 0;
+
+const pmiRate =
+parseFloat(
+document.getElementById("pmi").value
+) || 0;
+
+const hoa =
+parseFloat(
+document.getElementById("hoa").value
+) || 0;
+
+const extraPayment =
+parseFloat(
+document.getElementById("extraPayment").value
+) || 0;
+
+/* LOAN */
+
+const loanAmount =
+homePrice - downPayment;
+
+const monthlyRate =
+(interestRate / 100) / 12;
+
+const totalPayments =
+loanTerm * 12;
+
+/* MONTHLY PI */
+
+const principalInterest =
+(
+loanAmount *
+(
+monthlyRate *
+Math.pow(
+1 + monthlyRate,
+totalPayments
+)
+)
+/
+(
+Math.pow(
+1 + monthlyRate,
+totalPayments
+)
+- 1
+)
+);
+
+const monthlyTax =
+propertyTax / 12;
+
+const monthlyInsurance =
+insurance / 12;
+
+const monthlyPMI =
+(
+loanAmount *
+(pmiRate / 100)
+) / 12;
+
+const totalMonthly =
+principalInterest +
+monthlyTax +
+monthlyInsurance +
+monthlyPMI +
+hoa;
+
+/* TOTALS */
+
+const totalInterest =
+(
+(principalInterest * totalPayments)
+-
+loanAmount
+);
+
+const totalCost =
+(
+principalInterest *
+totalPayments
+)
++
+propertyTax *
+loanTerm
++
+insurance *
+loanTerm;
+
+/* DISPLAY */
+
+document
+.getElementById("principalInterest")
+.innerHTML =
+"$" +
+principalInterest.toFixed(2);
+
+document
+.getElementById("taxResult")
+.innerHTML =
+"$" +
+monthlyTax.toFixed(2);
+
+document
+.getElementById("insuranceResult")
+.innerHTML =
+"$" +
+monthlyInsurance.toFixed(2);
+
+document
+.getElementById("pmiResult")
+.innerHTML =
+"$" +
+monthlyPMI.toFixed(2);
+
+document
+.getElementById("hoaResult")
+.innerHTML =
+"$" +
+hoa.toFixed(2);
+ 
+  document
+.getElementById("extraResult")
+.innerHTML =
+"$" +
+extraPayment.toFixed(2);
+
+document
+.getElementById("finalMonthly")
+.innerHTML =
+"$" +
+totalMonthly.toFixed(2);
+
+/* DASHBOARD */
+
+document
+.getElementById("monthlyPayment")
+.innerHTML =
+"$" +
+totalMonthly.toFixed(0);
+
+document
+.getElementById("totalInterest")
+.innerHTML =
+"$" +
+totalInterest.toFixed(0);
+
+document
+.getElementById("totalCost")
+.innerHTML =
+"$" +
+totalCost.toFixed(0);
+
+/* CHART */
+
+drawChart(
+loanAmount,
+totalInterest
+);
+
+/* AMORTIZATION */
+
+const savings =
+generateAmortization(
+loanAmount,
+monthlyRate,
+principalInterest + extraPayment,
+totalPayments,
+totalInterest
+);document
+.getElementById("interestSaved")
+.innerHTML =
+"$" +
+savings.interestSaved.toFixed(0);
+
+document
+.getElementById("interestSavedResult")
+.innerHTML =
+"$" +
+savings.interestSaved.toFixed(0);
+
+document
+.getElementById("yearsSaved")
+.innerHTML =
+savings.yearsSaved.toFixed(1);
+
+document
+.getElementById("payoffDate")
+.innerHTML =
+savings.payoffDate;
+
+}
+
+/* =========================
+   PIE CHART
+========================= */
+
+function drawChart(
+loanAmount,
+totalInterest
+){
+
+const ctx =
+document
+.getElementById("mortgageChart");
+
+if(mortgageChart){
+mortgageChart.destroy();
+}
+
+mortgageChart =
+new Chart(ctx,{
+
+type:"pie",
+
+data:{
+
+labels:[
+"Principal",
+"Interest"
+],
+
+datasets:[{
+
+data:[
+loanAmount,
+totalInterest
+]
+
+}]
+
+}
+
+});
+
+}
+
+/* =========================
+   AMORTIZATION
+========================= */
+
+function generateAmortization(
+balance,
+monthlyRate,
+payment,
+months,
+originalInterest
+){
+
+let html = `
+
+<table>
+
+<tr>
+<th>Month</th>
+<th>Payment</th>
+<th>Principal</th>
+<th>Interest</th>
+<th>Balance</th>
+</tr>
+
+`;
+
+let totalInterestPaid = 0;
+let actualMonths = 0;
+
+for(
+let month = 1;
+month <= months;
+month++
+){
+
+const interest =
+balance * monthlyRate;
+
+const principal =
+payment - interest;
+
+totalInterestPaid += interest;
+
+balance -= principal;
+
+actualMonths++;
+
+if(balance < 0){
+balance = 0;
+}
+
+if(month <= 120){
+
+html += `
+
+<tr>
+<td>${month}</td>
+<td>$${payment.toFixed(2)}</td>
+<td>$${principal.toFixed(2)}</td>
+<td>$${interest.toFixed(2)}</td>
+<td>$${balance.toFixed(2)}</td>
+</tr>
+
+`;
+
+}
+
+if(balance <= 0){
+break;
+}
+
+}
+
+html += `
+</table>
+`;
+
+document
+.getElementById("amortizationTable")
+.innerHTML =
+html;
+
+/* SAVINGS */
+
+const interestSaved =
+originalInterest -
+totalInterestPaid;
+
+const yearsSaved =
+(months - actualMonths) / 12;
+
+/* PAYOFF DATE */
+
+const payoff =
+new Date();
+
+payoff.setMonth(
+payoff.getMonth() + actualMonths
+);
+
+const payoffDate =
+payoff.toLocaleDateString(
+'en-US',
+{
+month:'long',
+year:'numeric'
+}
+);
+
+return {
+
+interestSaved:
+Math.max(0,interestSaved),
+
+yearsSaved:
+Math.max(0,yearsSaved),
+
+payoffDate
+
+};
+
+}
+</script>
+
+</body>
+
+</html>
