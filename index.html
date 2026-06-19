@@ -381,7 +381,10 @@ Calculate Mortgage
 <span>HOA</span>
 <strong id="hoaResult">$0</strong>
 </div>
-
+<div class="result-row">
+<span>Extra Payment</span>
+<strong id="extraResult">$0</strong>
+</div>
 
 <div class="result-row total">
 <span>Total Monthly Payment</span>
@@ -606,11 +609,11 @@ document
 "$" +
 hoa.toFixed(2);
  
- /* document
+  document
 .getElementById("extraResult")
 .innerHTML =
 "$" +
-extraPayment.toFixed(2); */
+extraPayment.toFixed(2);
 
 document
 .getElementById("finalMonthly")
